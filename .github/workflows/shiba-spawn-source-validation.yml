@@ -60,3 +60,5 @@ jobs:
       - name: Test native and explicit spawn event discovery
         working-directory: source
         run: python -m unittest test.test_gtf2event test.test_gtf2event_multiprocessing -v
+
+# Run the exact proposed patch before opening the source PR.
