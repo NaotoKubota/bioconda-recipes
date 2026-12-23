@@ -84,6 +84,8 @@ conda create -y -p "$WORK/installed" --override-channels -c "file://$WORK/channe
 conda list -p "$WORK/installed" --json > "$WORK/artifacts/installed-packages.json"
 export PATH="$WORK/installed/bin:$PATH"
 export SHIBA_INSTALLED_ROOT="$WORK/installed/share/shiba-1.0.0-2"
+export R_LIBS_USER="$WORK/empty-r-libs"
+mkdir -p "$R_LIBS_USER"
 export TMPDIR="$WORK/test-tmp"
 mkdir -p "$TMPDIR" "$WORK/source" "$WORK/test-harness"
 curl -fsSL --retry 3 https://github.com/Sika-Zheng-Lab/Shiba/archive/refs/tags/v1.0.0.tar.gz -o "$WORK/source/shiba.tar.gz"
