@@ -1,0 +1,52 @@
+name: Validate Shiba ABI rebuild on four native platforms
+on:
+  push:
+    branches:
+      - omochi/shiba-abi-ci-20261223
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: ${{ matrix.subdir }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            subdir: linux-64
+            machine: x86_64
+          - runner: ubuntu-24.04-arm
+            subdir: linux-aarch64
+            machine: aarch64
+          - runner: macos-15-intel
+            subdir: osx-64
+            machine: x86_64
+          - runner: macos-15
+            subdir: osx-arm64
+            machine: arm64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            recipes/tosa
+            recipes/stringtie
+            recipes/shiba
+            .github/shiba-abi-validation.sh
+      - name: Build, install and run upstream integration tests
+        shell: bash
+        env:
+          TARGET_SUBDIR: ${{ matrix.subdir }}
+          EXPECTED_MACHINE: ${{ matrix.machine }}
+        run: bash .github/shiba-abi-validation.sh
+      - name: Preserve build and test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shiba-abi-${{ matrix.subdir }}
+          path: ${{ runner.temp }}/shiba-abi/artifacts
+          if-no-files-found: warn
+          retention-days: 14
