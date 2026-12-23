@@ -22,7 +22,7 @@ jobs:
           - os: macos-15-intel
             platform: osx-64
             arch: x86_64
-          - os: macos-15
+          - os: macos-26
             platform: osx-arm64
             arch: arm64
     name: ${{ matrix.platform }}
