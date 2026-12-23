@@ -1,6 +1,6 @@
 {% set name = "shiba" %}
 {% set version = "1.0.0" %}
-{% set build_number = 1 %}
+{% set build_number = 2 %}
 
 package:
   name: {{ name }}
@@ -44,7 +44,7 @@ requirements:
     - tosa 1.0.0
     - stringtie 3.0.*
     - subread 2.1.*
-    - samtools 1.22.*
+    - samtools 1.23.1
     - r-base 4.5.*
     - r-glmmtmb 1.1.13
     # Match the TMB ABI used by glmmTMB 1.1.13.
